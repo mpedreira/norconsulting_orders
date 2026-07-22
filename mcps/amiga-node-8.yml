@@ -1,0 +1,5 @@
+name: amiga-node-8
+description: MCP server for the Amiga Node 8 platform, providing AI-assisted tools for developing Node.js applications following Inditex standards.
+url: "https://api.inditex.com/mcpgptx/mcp/amiga-node-8"
+headers:
+  Authorization: "Bearer ${ITX_GITHUB_PAT}"

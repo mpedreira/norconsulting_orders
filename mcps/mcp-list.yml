@@ -1,0 +1,5 @@
+name: mcp-list
+description: MCP server-discovery service that lets you query the catalog of available MCP servers in api-portal.
+url: "https://api.inditex.com/mcpadapter-sscc/mcp/list-mcp-servers"
+headers:
+  Authorization: "Bearer ${ITX_USER_TOKEN}"

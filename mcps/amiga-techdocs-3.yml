@@ -1,0 +1,6 @@
+name: amiga-techdocs-3
+description: MCP server for the Amiga TechDocs 3 platform, providing AI-assisted tools for developing technical documentation following Inditex standards.
+url: "https://api.inditex.com/mcpgptx/mcp/amiga-techdocs-3"
+headers:
+  Authorization: "Bearer ${ITX_GITHUB_PAT}"
+

@@ -1,0 +1,5 @@
+name: sewingai-design
+description: MCP server for accessing Sewing AI Design through the Inditex MCP adapter.
+url: "https://devtools.idp.inditex.com/mcpadapter/mcp/sewing-design"
+headers:
+  Authorization: "Bearer ${ITX_USER_TOKEN}"

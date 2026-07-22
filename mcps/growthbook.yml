@@ -1,0 +1,10 @@
+name: growthbook
+description: The GrowthBook MCP server provides seamless integration with GrowthBook APIs, enabling advanced feature flag management and experimentation capabilities for developers and tools.
+command: npx
+args: ["-y", "@growthbook/mcp@latest"]
+env: 
+  GB_API_KEY: "${ITX_GROWTHBOOK_API_KEY}"
+  GB_USER: "${ITX_GROWTHBOOK_USER}"
+  GB_API_URL: "https://devtools.idp.inditex.com/growthbook-api"
+  GB_APP_ORIGIN: "https://features-ui.inditex.com"
+      

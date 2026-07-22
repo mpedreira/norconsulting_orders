@@ -1,0 +1,5 @@
+name: api-certification
+description: API Certification MCP enables AI agents to certify APIs from local repositories using the Inditex API Certification service
+command: uvx
+args:
+- apicermcp

@@ -1,0 +1,5 @@
+name: sewing-iop-ds-web-1
+description: This MCP provides access to the official Sewing Design System documentation from Inditex, where you can find all the building blocks needed to create web applications. It includes components, design patterns, usage guidelines, and best practices to help you build consistent, scalable, and high-quality user interfaces aligned with company standards.
+url: "https://api.inditex.com/mcpgptx/mcp/sewing-iop-ds-web-1"
+headers:
+  Authorization: "Bearer ${ITX_GITHUB_PAT}"

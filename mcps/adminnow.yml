@@ -1,0 +1,5 @@
+name: adminnow
+description: MCP server for AdminNow
+url: "https://iop-adminnow.apps.axsv1ocp1.service.inditex.grp/adminnowws/mcp"
+headers:
+  Authorization: "Bearer ${ITX_USER_TOKEN}"

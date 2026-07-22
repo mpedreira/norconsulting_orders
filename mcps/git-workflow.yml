@@ -1,0 +1,5 @@
+name: git-workflow
+description: MCP server for managing Inditex's Git/GitHub workflow, with tools for repository operations, branches, pull requests, and CI/CD pipelines.
+url: "https://api.inditex.com/mcpgptx/mcp/itx-github-workflow"
+headers:
+  Authorization: "Bearer ${ITX_GITHUB_PAT}"

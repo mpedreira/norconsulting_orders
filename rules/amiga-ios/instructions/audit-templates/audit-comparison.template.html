@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<!--
+  ═══════════════════════════════════════════════════════════════
+  AUDIT COMPARISON — HTML Template · IA Ecosystem v2.2.1
+
+  The audit-compare prompt reads this file and fills {{PLACEHOLDER}} values.
+  CSS is read from audit-report.css and embedded in the <style> tag.
+
+  OUTPUT: audit/YYYY-MM-DD_HH-MM/comparison.html  (self-contained)
+
+  SHARED CSS — Same classes as audit-report.template.html plus:
+  ──────────────────────────────────────────────────────────────
+  Comparison-specific:
+    .delta-table          — Score delta table with trend icons
+    .delta-positive       — Green text for improvements (+X.X)
+    .delta-negative       — Red text for regressions (-X.X)
+    .delta-neutral        — Gray text for no change (0.0)
+    .trend-up / .trend-down / .trend-same — Trend arrows in delta table
+    .findings-grid        — Grid layout: resolved | new | persistent columns
+    .finding-status       — Badge: resolved (green), new (red), persistent (gray), improved (blue), regressed (orange)
+    .comparison-bars      — Side-by-side bar chart (previous vs current)
+    .comp-bar-row         — One row in comparison bar chart
+    .comp-bar-prev        — Previous score bar (opacity .5)
+    .comp-bar-curr        — Current score bar (full opacity)
+    .score-trend-hero     — Large hero block showing score transition
+
+  General classes from audit-report.css remain available:
+    .container, .card, .card-header, .card-body, .section-num
+    .bar-row, .bar-label, .bar-track, .bar-fill, .bar-value, .bar-trend
+    .badge.badge-{pass|warn|fail|na|info}
+    .priority.priority-{p0|p1|p2|p3}
+    .metric-grid > .metric > .metric-value + .metric-label
+    .text-green, .text-red, .text-orange, .text-yellow, .text-muted
+  ═══════════════════════════════════════════════════════════════
+-->
+<html lang="{{LANGUAGE}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Comparison — {{APP_NAME}}</title>
+  <style>
+{{EMBED_CSS}}
+
+/* ── Comparison-Specific Styles ───────────────────────────── */
+.score-trend-hero {
+  display: flex; align-items: center; justify-content: center; gap: 24px;
+  padding: 32px; text-align: center;
+}
+.score-trend-hero .score-box {
+  display: flex; flex-direction: column; align-items: center;
+}
+.score-trend-hero .score-box .score-value {
+  font-size: 2.5rem; font-weight: 800; line-height: 1;
+}
+.score-trend-hero .score-box .score-label {
+  font-size: .75rem; color: var(--text-2); margin-top: 4px; text-transform: uppercase; letter-spacing: .05em;
+}
+.score-trend-hero .trend-arrow {
+  font-size: 2rem; color: var(--text-3);
+}
+.score-trend-hero .delta-value {
+  font-size: 1.5rem; font-weight: 700;
+}
+
+.delta-positive { color: var(--green); }
+.delta-negative { color: var(--red); }
+.delta-neutral  { color: var(--text-3); }
+
+/* Delta table */
+.delta-table { width: 100%; border-collapse: collapse; }
+.delta-table th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); padding: 8px 12px; border-bottom: 2px solid var(--border); }
+.delta-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: .85rem; }
+.delta-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.delta-table tr:last-child td { border-bottom: 2px solid var(--border); font-weight: 700; }
+.delta-table .trend-up { color: var(--green); }
+.delta-table .trend-down { color: var(--red); }
+.delta-table .trend-same { color: var(--text-3); }
+
+/* Comparison bars */
+.comparison-bars { display: flex; flex-direction: column; gap: 10px; }
+.comp-bar-row { display: grid; grid-template-columns: 140px 1fr 50px; align-items: center; gap: 8px; }
+.comp-bar-label { font-size: .8rem; color: var(--text); font-weight: 500; }
+.comp-bar-track { position: relative; height: 28px; background: #f1f5f9; border-radius: 4px; overflow: hidden; }
+.comp-bar-prev {
+  position: absolute; top: 0; left: 0; height: 50%; border-radius: 4px 4px 0 0;
+  opacity: .45; transition: width .3s;
+}
+.comp-bar-curr {
+  position: absolute; bottom: 0; left: 0; height: 50%; border-radius: 0 0 4px 4px;
+  transition: width .3s;
+}
+.comp-bar-delta { font-size: .8rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Findings grid */
+.findings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.finding-status {
+  display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: .7rem;
+  font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+}
+.finding-status.resolved  { background: #dcfce7; color: #166534; }
+.finding-status.new       { background: #fee2e2; color: #991b1b; }
+.finding-status.persistent{ background: #f1f5f9; color: #475569; }
+.finding-status.improved  { background: #dbeafe; color: #1e40af; }
+.finding-status.regressed { background: #ffedd5; color: #9a3412; }
+
+/* Action plan progress */
+.action-progress { width: 100%; border-collapse: collapse; }
+.action-progress th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); padding: 8px 12px; border-bottom: 2px solid var(--border); }
+.action-progress td { padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: .85rem; }
+.action-progress td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ═══ HEADER ═══════════════════════════════════════════ -->
+  <header class="report-header">
+    <div class="header-top">
+      <h1>📊 Audit Comparison — {{APP_NAME}}</h1>
+      <div class="header-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1085.34 216.71"><polygon points="39.58 0 0 0 0 216.71 39.6 216.71 39.58 0"/><polygon points="249.91 0 210.31 0 210.31 150.21 98.97 0 59.38 0 59.38 216.71 98.97 216.71 98.97 66.49 210.33 216.71 249.93 216.71 249.91 0"/><g><path d="M353.85,0h-84.14V216.71h84.14c28.7-.03,56.21-11.46,76.51-31.78,20.28-20.31,31.7-47.84,31.74-76.56-.04-28.72-11.45-56.26-31.74-76.57C410.07,11.47,382.55,.03,353.85,0Zm63.46,134.63c-3.45,8.34-8.51,15.92-14.89,22.3-6.38,6.38-13.95,11.44-22.29,14.88-8.34,3.44-17.27,5.2-26.28,5.18h-44.54V39.56h44.54c9.02-.02,17.96,1.74,26.31,5.19,8.34,3.45,15.92,8.51,22.3,14.9,6.38,6.39,11.44,13.98,14.88,22.33,3.44,8.35,5.21,17.3,5.19,26.34,0,9.03-1.76,17.97-5.21,26.31Z"/><path d="M462.1,108.32v0Z"/></g><polygon points="516.51 0 476.95 0 476.95 216.71 516.54 216.71 516.51 0"/><polygon points="709.53 0 536.3 0 536.3 39.65 603.17 39.65 603.17 216.71 642.77 216.71 642.77 39.56 709.59 39.56 709.53 0"/><polygon points="879.59 176.99 768.86 176.99 768.86 128.14 879.59 128.14 879.59 88.49 768.86 88.49 768.86 39.56 879.59 39.56 879.59 0 729.33 0 729.33 216.71 879.59 216.71 879.59 176.99"/><path d="M1013.1,106.37L1083.57,0h-49.13l-45.43,70.47L943.56,0h-49.13l70.47,106.46-72.41,110.24h49.45l46.98-74.36,46.96,74.36h49.46l-72.24-110.33Z"/></svg>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span>🗓️ Previous: {{PREVIOUS_DATE}}</span>
+      <span>🗓️ Current: {{CURRENT_DATE}}</span>
+      <span>📦 <code>{{APP_CODE}}</code></span>
+      <span>🏬 {{BRAND}}</span>
+    </div>
+  </header>
+
+  <!-- ═══ SCORE TREND HERO ═════════════════════════════════ -->
+  <div class="card" id="score-trend">
+    <div class="card-header">📈 Score Trend</div>
+    <div class="card-body">
+      <!--
+        Agent: Build the score-trend-hero block.
+        <div class="score-trend-hero">
+          <div class="score-box">
+            <span class="score-value" style="color: var(--COLOR)">X.X</span>
+            <span class="score-label">Previous</span>
+          </div>
+          <span class="trend-arrow">→</span>
+          <div class="score-box">
+            <span class="score-value" style="color: var(--COLOR)">Y.Y</span>
+            <span class="score-label">Current</span>
+          </div>
+          <div class="score-box">
+            <span class="delta-value delta-positive|delta-negative|delta-neutral">+/-Z.Z</span>
+            <span class="score-label">Delta</span>
+          </div>
+        </div>
+        Use same color thresholds as audit report:
+        ≥ 9.0 → var(--green) | ≥ 7.0 → var(--lime) | ≥ 5.0 → var(--yellow)
+        ≥ 3.0 → var(--orange) | < 3.0 → var(--red)
+      -->
+      {{SCORE_TREND_HERO}}
+    </div>
+  </div>
+
+  <!-- ═══ SCORE DELTA TABLE ════════════════════════════════ -->
+  <div class="card" id="score-deltas">
+    <div class="card-header">📋 Score Deltas by Area</div>
+    <div class="card-body">
+      <!--
+        Agent: Generate a <table class="delta-table">.
+        Columns: Area | Previous | Current | Δ | Trend
+        <table class="delta-table">
+          <thead><tr><th>Area</th><th>Previous</th><th>Current</th><th>Δ</th><th>Trend</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>📦 ITX Adoption</td>
+              <td class="num">8.0</td>
+              <td class="num">9.0</td>
+              <td class="num delta-positive">+1.0</td>
+              <td class="trend-up">⬆️</td>
+            </tr>
+            ...
+            <tr> (last row = GLOBAL, auto-bold via CSS) </tr>
+          </tbody>
+        </table>
+      -->
+      {{SCORE_DELTA_TABLE}}
+    </div>
+  </div>
+
+  <!-- ═══ VISUAL COMPARISON ════════════════════════════════ -->
+  <div class="card" id="visual-comparison">
+    <div class="card-header">📊 Visual Comparison</div>
+    <div class="card-body">
+      <!--
+        Agent: Generate side-by-side bars for each area.
+        <div class="comparison-bars">
+          <div class="comp-bar-row">
+            <span class="comp-bar-label">📦 ITX</span>
+            <div class="comp-bar-track">
+              <div class="comp-bar-prev" style="width:80%;background:var(--lime)"></div>
+              <div class="comp-bar-curr" style="width:90%;background:var(--green)"></div>
+            </div>
+            <span class="comp-bar-delta delta-positive">+1.0</span>
+          </div>
+          ...
+        </div>
+        Top half = previous (faded), bottom half = current.
+        Width = score * 10 (e.g., 8.0 → 80%).
+        Color follows same thresholds as audit report.
+      -->
+      {{VISUAL_COMPARISON}}
+    </div>
+  </div>
+
+  <!-- ═══ FINDINGS ANALYSIS ════════════════════════════════ -->
+  <div class="card" id="findings-analysis">
+    <div class="card-header">🔍 Findings Analysis</div>
+    <div class="card-body">
+      <!--
+        Agent: Generate findings grouped by status.
+        Use .findings-grid with cards for each category:
+        <div class="findings-grid">
+          <div class="card">
+            <div class="card-header">✅ Resolved (N)</div>
+            <div class="card-body">
+              <div class="findings">
+                <div class="finding">
+                  <span class="finding-status resolved">Resolved</span>
+                  <span class="finding-text">Description of resolved finding</span>
+                </div>
+                ...
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">🆕 New (N)</div>
+            ...
+          </div>
+          <div class="card">
+            <div class="card-header">⏳ Persistent (N)</div>
+            ...
+          </div>
+        </div>
+
+        Statuses: resolved, new, persistent, improved, regressed
+      -->
+      {{FINDINGS_ANALYSIS}}
+    </div>
+  </div>
+
+  <!-- ═══ ACTION PLAN PROGRESS ═════════════════════════════ -->
+  <div class="card" id="action-progress">
+    <div class="card-header">🎯 Action Plan Progress</div>
+    <div class="card-body">
+      <!--
+        Agent: Generate the action plan progress table.
+        <table class="action-progress">
+          <thead>
+            <tr><th>Priority</th><th>Previous</th><th>Current</th><th>Resolved</th><th>New</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="priority priority-p0">P0</span> Critical</td>
+              <td class="num">3</td>
+              <td class="num">1</td>
+              <td class="num text-green">2 resolved</td>
+              <td class="num text-red">0 new</td>
+            </tr>
+            ...
+          </tbody>
+        </table>
+      -->
+      {{ACTION_PROGRESS}}
+    </div>
+  </div>
+
+  <!-- ═══ RECOMMENDATIONS ══════════════════════════════════ -->
+  <div class="card" id="recommendations">
+    <div class="card-header">💡 Recommendations</div>
+    <div class="card-body">
+      <!--
+        Agent: Generate actionable recommendations based on trends.
+        Use key-findings classes:
+        <div class="key-findings">
+          <div class="kf kf-positive">Area with biggest improvement — acknowledge</div>
+          <div class="kf kf-critical">Area with regression — flag and prioritize</div>
+          <div class="kf kf-high">Persistent P0/P1 items — escalate</div>
+          <div class="kf kf-medium">New findings — classify and prioritize</div>
+        </div>
+      -->
+      {{RECOMMENDATIONS}}
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ═══════════════════════════════════════════ -->
+  <footer class="report-footer">
+    <div class="footer-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1085.34 216.71"><polygon points="39.58 0 0 0 0 216.71 39.6 216.71 39.58 0"/><polygon points="249.91 0 210.31 0 210.31 150.21 98.97 0 59.38 0 59.38 216.71 98.97 216.71 98.97 66.49 210.33 216.71 249.93 216.71 249.91 0"/><g><path d="M353.85,0h-84.14V216.71h84.14c28.7-.03,56.21-11.46,76.51-31.78,20.28-20.31,31.7-47.84,31.74-76.56-.04-28.72-11.45-56.26-31.74-76.57C410.07,11.47,382.55,.03,353.85,0Zm63.46,134.63c-3.45,8.34-8.51,15.92-14.89,22.3-6.38,6.38-13.95,11.44-22.29,14.88-8.34,3.44-17.27,5.2-26.28,5.18h-44.54V39.56h44.54c9.02-.02,17.96,1.74,26.31,5.19,8.34,3.45,15.92,8.51,22.3,14.9,6.38,6.39,11.44,13.98,14.88,22.33,3.44,8.35,5.21,17.3,5.19,26.34,0,9.03-1.76,17.97-5.21,26.31Z"/><path d="M462.1,108.32v0Z"/></g><polygon points="516.51 0 476.95 0 476.95 216.71 516.54 216.71 516.51 0"/><polygon points="709.53 0 536.3 0 536.3 39.65 603.17 39.65 603.17 216.71 642.77 216.71 642.77 39.56 709.59 39.56 709.53 0"/><polygon points="879.59 176.99 768.86 176.99 768.86 128.14 879.59 128.14 879.59 88.49 768.86 88.49 768.86 39.56 879.59 39.56 879.59 0 729.33 0 729.33 216.71 879.59 216.71 879.59 176.99"/><path d="M1013.1,106.37L1083.57,0h-49.13l-45.43,70.47L943.56,0h-49.13l70.47,106.46-72.41,110.24h49.45l46.98-74.36,46.96,74.36h49.46l-72.24-110.33Z"/></svg>
+    </div>
+    Generated by <strong>audit-compare</strong> prompt — IA Ecosystem v2.2.1<br>
+    ⏱️ {{TIMESTAMP}} · 📂 <code>{{OUTPUT_DIR}}</code><br>
+    <em>This comparison is evidence-based. Deltas are calculated from concrete audit data.</em>
+  </footer>
+
+</div>
+</body>
+</html>

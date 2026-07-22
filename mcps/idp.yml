@@ -1,0 +1,5 @@
+name: idp
+description: IDP deployments MCP, which provides information about the deployments of workloads and infrastructure in the Inditex development platform.
+url: https://apigw.apps.axsvocp1.service.inditex.grp/idpdepmgmt/mcp
+headers:
+  Authorization: Bearer ${ITX_USER_TOKEN}

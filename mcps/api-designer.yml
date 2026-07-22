@@ -1,0 +1,5 @@
+name: api-designer
+description: MCP server to design APIs, providing AI-assisted tools for RESTful, AsyncAPI, and gRPC APIs following Inditex standards.
+url: "https://api.inditex.com/mcpgptx/mcp/api-designer"
+headers:
+  Authorization: "Bearer ${ITX_GITHUB_PAT}"

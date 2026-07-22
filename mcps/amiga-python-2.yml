@@ -1,0 +1,5 @@
+name: amiga-python-2
+description: MCP server for the Amiga Python 2 platform, providing AI-assisted tools for developing Python applications following Inditex standards.
+url: "https://api.inditex.com/mcpgptx/mcp/amiga-python-2"
+headers:
+  Authorization: "Bearer ${ITX_GITHUB_PAT}"

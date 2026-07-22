@@ -1,0 +1,23 @@
+{
+  "name": "proxy",
+  "version": "1.0.0",
+  "description": "Secure proxy for Nortconsulting Orders API",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "NODE_OPTIONS=--use-system-ca tsx src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node --use-system-ca dist/server.js"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "@fastify/cors": "^11.3.0",
+    "dotenv": "^17.4.2",
+    "fastify": "^5.10.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2"
+  }
+}

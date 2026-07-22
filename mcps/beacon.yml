@@ -1,0 +1,5 @@
+name: beacon
+description: MCP server for Beacon, the Inditex platform for managing banners for web and mobile applications.
+url: "https://devtools.idp.inditex.com/mcpadapter/mcp/beacon-publisher"
+headers:
+  Authorization: "Bearer ${ITX_USER_TOKEN}"

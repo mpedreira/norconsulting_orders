@@ -1,0 +1,5 @@
+name: pipe
+description: MCP server for PIPE, providing AI-assisted tools to define and govern PIPE resources, connectors, and event-driven contracts (AsyncAPI) aligned with Inditex standards.
+url: "https://api.inditex.com/mcpgptx/mcp/pipe"
+headers:
+  Authorization: "Bearer ${ITX_GITHUB_PAT}"

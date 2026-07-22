@@ -1,0 +1,4 @@
+name: gpto
+description: MCP server for gpto, Inditex's Code Graph and Indexing toolset.
+command: gpto
+args: ["mcp"]

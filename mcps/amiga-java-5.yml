@@ -1,0 +1,5 @@
+name: amiga-java-5
+description: MCP server for the Amiga Java 5 platform, providing AI-assisted tools for developing Java applications following Inditex standards.
+url: "https://api.inditex.com/mcpgptx/mcp/amiga-java-5"
+headers:
+  Authorization: "Bearer ${ITX_GITHUB_PAT}"

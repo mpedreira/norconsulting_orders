@@ -1,0 +1,5 @@
+name: amiga-rust-1
+description: MCP server for the Amiga Rust 1 platform, providing AI-assisted tools for developing Rust applications following Inditex standards.
+url: "https://api.inditex.com/mcpgptx/mcp/amiga-rust-1"
+headers:
+  Authorization: "Bearer ${ITX_GITHUB_PAT}"

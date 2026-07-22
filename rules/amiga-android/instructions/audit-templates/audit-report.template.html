@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<!--
+  ═══════════════════════════════════════════════════════════════
+  AUDIT REPORT — HTML Template · IA Ecosystem v2.2.1
+
+  The audit-mobile agent reads this file and fills {{PLACEHOLDER}} values.
+  CSS is read from audit-report.css and embedded in the <style> tag.
+
+  OUTPUT: audit/YYYY-MM-DD_HH-MM/index.html  (self-contained)
+          audit/YYYY-MM-DD_HH-MM/AUDIT_REPORT.pdf  (from index.html)
+
+  CSS CLASS REFERENCE — Use these classes when generating content:
+  ──────────────────────────────────────────────────────────────
+  Layout:    .container, .card, .card-header, .card-body, .section-num
+  Score:     .donut (--donut-pct, --donut-color), .score-bars, .bar-row,
+             .bar-label, .bar-track, .bar-fill (width%, background), .bar-value, .bar-trend
+  Charts:    .vbar-chart, .vbar-item, .vbar-bar (height%, background), .vbar-count, .vbar-label
+             .dual-chart (grid: 2 columns for side-by-side charts)
+  Tables:    <table>, th, td, td.num (right-aligned numbers)
+  Metrics:   .metric-grid > .metric > .metric-value + .metric-label
+  Findings:  .findings > .finding > .finding-sev.sev-{critical|high|medium|low|info} + .finding-text
+  Key finds: .key-findings > .kf.kf-{critical|high|medium|positive}
+  Badges:    .badge.badge-{pass|warn|fail|na|info}
+  Priority:  .priority.priority-{p0|p1|p2|p3}
+  Modules:   .module-diagram > .module-box(.external) > .mod-name, .mod-type, .mod-loc
+  N/A:       .na-section (centered italic text for skipped sections)
+  Text:      .text-green, .text-red, .text-orange, .text-yellow, .text-muted, .text-bold
+
+  SCORE COLOR THRESHOLDS:
+  ≥ 9.0 → var(--green)   |  ≥ 7.0 → var(--lime)   |  ≥ 5.0 → var(--yellow)
+  ≥ 3.0 → var(--orange)  |  < 3.0 → var(--red)
+  ═══════════════════════════════════════════════════════════════
+-->
+<html lang="{{LANGUAGE}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical Audit — {{APP_NAME}} ({{APP_CODE}})</title>
+  <style>
+{{EMBED_CSS}}
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ═══ HEADER ═══════════════════════════════════════════ -->
+  <header class="report-header">
+    <div class="header-top">
+      <h1>📋 Technical Audit — {{APP_NAME}} ({{APP_CODE}}) {{PLATFORM}}</h1>
+      <div class="header-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1085.34 216.71"><polygon points="39.58 0 0 0 0 216.71 39.6 216.71 39.58 0"/><polygon points="249.91 0 210.31 0 210.31 150.21 98.97 0 59.38 0 59.38 216.71 98.97 216.71 98.97 66.49 210.33 216.71 249.93 216.71 249.91 0"/><g><path d="M353.85,0h-84.14V216.71h84.14c28.7-.03,56.21-11.46,76.51-31.78,20.28-20.31,31.7-47.84,31.74-76.56-.04-28.72-11.45-56.26-31.74-76.57C410.07,11.47,382.55,.03,353.85,0Zm63.46,134.63c-3.45,8.34-8.51,15.92-14.89,22.3-6.38,6.38-13.95,11.44-22.29,14.88-8.34,3.44-17.27,5.2-26.28,5.18h-44.54V39.56h44.54c9.02-.02,17.96,1.74,26.31,5.19,8.34,3.45,15.92,8.51,22.3,14.9,6.38,6.39,11.44,13.98,14.88,22.33,3.44,8.35,5.21,17.3,5.19,26.34,0,9.03-1.76,17.97-5.21,26.31Z"/><path d="M462.1,108.32v0Z"/></g><polygon points="516.51 0 476.95 0 476.95 216.71 516.54 216.71 516.51 0"/><polygon points="709.53 0 536.3 0 536.3 39.65 603.17 39.65 603.17 216.71 642.77 216.71 642.77 39.56 709.59 39.56 709.53 0"/><polygon points="879.59 176.99 768.86 176.99 768.86 128.14 879.59 128.14 879.59 88.49 768.86 88.49 768.86 39.56 879.59 39.56 879.59 0 729.33 0 729.33 216.71 879.59 216.71 879.59 176.99"/><path d="M1013.1,106.37L1083.57,0h-49.13l-45.43,70.47L943.56,0h-49.13l70.47,106.46-72.41,110.24h49.45l46.98-74.36,46.96,74.36h49.46l-72.24-110.33Z"/></svg>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span>🗓️ {{DATE}}</span>
+      <span>📦 <code>{{PACKAGE_ID}}</code></span>
+      <span>🏷️ {{PROJECT_TYPE}}</span>
+      <span>🏬 {{BRAND}} — {{CATEGORY}}</span>
+      <span>🧩 {{MODULE_COUNT}} modules</span>
+    </div>
+    <div class="score-hero">
+      <!-- DONUT: set --donut-pct = score*10 (e.g., 8.0 → 80), --donut-color = threshold color -->
+      <div class="donut" style="--donut-pct: {{SCORE_PCT}}; --donut-color: {{SCORE_COLOR}}">
+        <div class="donut-text">
+          <span class="donut-value">{{SCORE_TOTAL}}</span>
+          <span class="donut-label">/ 10</span>
+        </div>
+      </div>
+      <div class="score-hero-details">
+        <div class="score-level">{{SCORE_LEVEL}}</div>
+        <div>Version {{APP_VERSION}} · {{TIMESTAMP}}</div>
+        <div>Branch: <code>{{BRANCH}}</code> · Commit: <code>{{LAST_COMMIT}}</code></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ TABLE OF CONTENTS ════════════════════════════════ -->
+  <div class="card">
+    <div class="card-header">📑 Index</div>
+    <div class="card-body">
+      <div class="toc">
+        <!-- Agent: one <a> per section + action plan -->
+        {{TABLE_OF_CONTENTS}}
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ EXECUTIVE SUMMARY ════════════════════════════════ -->
+  <div class="card">
+    <div class="card-header">📊 Executive Summary</div>
+    <div class="card-body">
+      <h3>Score Breakdown</h3>
+      <div class="score-bars">
+        <!-- Agent: one .bar-row per area + one .bar-row.total for GLOBAL.
+             Example:
+             <div class="bar-row">
+               <span class="bar-label">📦 ITX Adoption</span>
+               <div class="bar-track"><div class="bar-fill" style="width:90%;background:var(--green)"></div></div>
+               <span class="bar-value">9.0 / 10</span>
+               <span class="bar-trend">➡️</span>
+             </div>
+        -->
+        {{SCORE_BARS}}
+      </div>
+
+      <h3 class="mt-lg">Key Findings</h3>
+      <div class="key-findings">
+        <!-- Agent: one .kf per finding, sorted by severity.
+             <div class="kf kf-critical">🔴 <strong>Title</strong>: Description.</div>
+             <div class="kf kf-positive">🟢 <strong>Title</strong>: Description.</div>
+        -->
+        {{KEY_FINDINGS}}
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 1 — Project Overview ═════════════════════ -->
+  <div class="card" id="section-1">
+    <div class="card-header"><span class="section-num">1</span> Project Overview</div>
+    <div class="card-body">
+      <!-- Agent: metadata table, .metric-grid (LOC, files, modules), module tree in <pre> -->
+      {{SECTION_1}}
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 2 — Architecture ═════════════════════════ -->
+  <div class="card" id="section-2">
+    <div class="card-header"><span class="section-num">2</span> Architecture & Module Structure</div>
+    <div class="card-body">
+      <!-- Agent: .module-diagram with .module-box nodes, patterns table, .findings -->
+      {{SECTION_2}}
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 3 — Dependency Management ════════════════ -->
+  <div class="card" id="section-3">
+    <div class="card-header"><span class="section-num">3</span> Dependency Management</div>
+    <div class="card-body">{{SECTION_3}}</div>
+  </div>
+
+  <!-- ═══ SECTION 4 — ITX Library Adoption ═════════════════ -->
+  <div class="card" id="section-4">
+    <div class="card-header"><span class="section-num">4</span> ITX Library Adoption</div>
+    <div class="card-body">{{SECTION_4}}</div>
+  </div>
+
+  <!-- ═══ SECTION 5 — UI / Visual Components ═══════════════ -->
+  <div class="card" id="section-5">
+    <div class="card-header"><span class="section-num">5</span> UI / Visual Components</div>
+    <div class="card-body">{{SECTION_5}}</div>
+  </div>
+
+  <!-- ═══ SECTION 6 — Build Size ═══════════════════════════ -->
+  <div class="card" id="section-6">
+    <div class="card-header"><span class="section-num">6</span> Build Size</div>
+    <div class="card-body">{{SECTION_6}}</div>
+  </div>
+
+  <!-- ═══ SECTION 7 — Code Quality ═════════════════════════ -->
+  <div class="card" id="section-7">
+    <div class="card-header"><span class="section-num">7</span> Code Quality</div>
+    <div class="card-body">
+      <!-- Agent: .dual-chart with two .vbar-chart (tests + coverage), metrics table, .findings -->
+      {{SECTION_7}}
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 8 — Security ═════════════════════════════ -->
+  <div class="card" id="section-8">
+    <div class="card-header"><span class="section-num">8</span> Security</div>
+    <div class="card-body">{{SECTION_8}}</div>
+  </div>
+
+  <!-- ═══ SECTION 9 — Performance ══════════════════════════ -->
+  <div class="card" id="section-9">
+    <div class="card-header"><span class="section-num">9</span> Performance</div>
+    <div class="card-body">{{SECTION_9}}</div>
+  </div>
+
+  <!-- ═══ SECTION 10 — Dependency Health ═══════════════════ -->
+  <div class="card" id="section-10">
+    <div class="card-header"><span class="section-num">10</span> Dependency Health</div>
+    <div class="card-body">{{SECTION_10}}</div>
+  </div>
+
+  <!-- ═══ SECTION 11 — i18n ════════════════════════════════ -->
+  <div class="card" id="section-11">
+    <div class="card-header"><span class="section-num">11</span> Internationalization (i18n)</div>
+    <div class="card-body">{{SECTION_11}}</div>
+  </div>
+
+  <!-- ═══ SECTION 12 — Technical Debt ══════════════════════ -->
+  <div class="card" id="section-12">
+    <div class="card-header"><span class="section-num">12</span> Technical Debt</div>
+    <div class="card-body">
+      <!-- Agent: horizontal bar chart for debt distribution, debt table, .findings -->
+      {{SECTION_12}}
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 13 — Observability ═══════════════════════ -->
+  <div class="card" id="section-13">
+    <div class="card-header"><span class="section-num">13</span> Observability & Analytics</div>
+    <div class="card-body">{{SECTION_13}}</div>
+  </div>
+
+  <!-- ═══ SECTION 14 — Documentation ══════════════════════ -->
+  <div class="card" id="section-14">
+    <div class="card-header"><span class="section-num">14</span> Documentation</div>
+    <div class="card-body">{{SECTION_14}}</div>
+  </div>
+
+  <!-- ═══ SECTION 15 — Executed Automations ════════════════ -->
+  <div class="card" id="section-15">
+    <div class="card-header"><span class="section-num">15</span> Executed Automations</div>
+    <div class="card-body">{{SECTION_15}}</div>
+  </div>
+
+  <!-- ═══ ACTION PLAN ══════════════════════════════════════ -->
+  <div class="card" id="action-plan">
+    <div class="card-header">🎯 Action Plan (Backlog-Ready)</div>
+    <div class="card-body">
+      <!-- Agent: .action-group per priority level with .priority badges and table.
+           <div class="action-group">
+             <h3><span class="priority priority-p0">P0</span> Critical — Current Sprint</h3>
+             <table class="action-table">
+               <tr><th>ID</th><th>Title</th><th>Area</th><th>Effort</th><th>Acceptance Criteria</th></tr>
+               <tr><td>AUD-001</td><td>...</td><td>📚 Docs</td><td>L</td><td>...</td></tr>
+             </table>
+           </div>
+           Then: summary table of priorities.
+      -->
+      {{ACTION_PLAN}}
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ═══════════════════════════════════════════ -->
+  <footer class="report-footer">
+    <div class="footer-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1085.34 216.71"><polygon points="39.58 0 0 0 0 216.71 39.6 216.71 39.58 0"/><polygon points="249.91 0 210.31 0 210.31 150.21 98.97 0 59.38 0 59.38 216.71 98.97 216.71 98.97 66.49 210.33 216.71 249.93 216.71 249.91 0"/><g><path d="M353.85,0h-84.14V216.71h84.14c28.7-.03,56.21-11.46,76.51-31.78,20.28-20.31,31.7-47.84,31.74-76.56-.04-28.72-11.45-56.26-31.74-76.57C410.07,11.47,382.55,.03,353.85,0Zm63.46,134.63c-3.45,8.34-8.51,15.92-14.89,22.3-6.38,6.38-13.95,11.44-22.29,14.88-8.34,3.44-17.27,5.2-26.28,5.18h-44.54V39.56h44.54c9.02-.02,17.96,1.74,26.31,5.19,8.34,3.45,15.92,8.51,22.3,14.9,6.38,6.39,11.44,13.98,14.88,22.33,3.44,8.35,5.21,17.3,5.19,26.34,0,9.03-1.76,17.97-5.21,26.31Z"/><path d="M462.1,108.32v0Z"/></g><polygon points="516.51 0 476.95 0 476.95 216.71 516.54 216.71 516.51 0"/><polygon points="709.53 0 536.3 0 536.3 39.65 603.17 39.65 603.17 216.71 642.77 216.71 642.77 39.56 709.59 39.56 709.53 0"/><polygon points="879.59 176.99 768.86 176.99 768.86 128.14 879.59 128.14 879.59 88.49 768.86 88.49 768.86 39.56 879.59 39.56 879.59 0 729.33 0 729.33 216.71 879.59 216.71 879.59 176.99"/><path d="M1013.1,106.37L1083.57,0h-49.13l-45.43,70.47L943.56,0h-49.13l70.47,106.46-72.41,110.24h49.45l46.98-74.36,46.96,74.36h49.46l-72.24-110.33Z"/></svg>
+    </div>
+    Generated by <strong>audit-mobile</strong> agent — IA Ecosystem v2.2.1<br>
+    ⏱️ {{TIMESTAMP}} · 📂 <code>{{OUTPUT_DIR}}</code><br>
+    <em>This report is evidence-based. All findings reference concrete files/lines in the codebase.</em>
+  </footer>
+
+</div>
+</body>
+</html>

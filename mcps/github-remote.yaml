@@ -1,0 +1,6 @@
+name: github-remote
+description: Official GitHub Copilot MCP server for interacting with the GitHub API to manage repositories, issues, pull requests, and other GitHub resources.
+url: "https://api.githubcopilot.com/mcp/"
+headers:
+  Authorization: "Bearer ${ITX_GITHUB_PAT}"
+  X-MCP-Toolsets: "all"

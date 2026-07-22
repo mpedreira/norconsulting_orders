@@ -1,0 +1,5 @@
+name: sre
+description: MCP server for SRE-related capacities. Provides integration with INDITEX’s SRE stack allowing agents to retrieve and process observability data.
+url: "https://api.inditex.com/sremcp-trusted/mcp"
+headers:
+  Authorization: "Bearer ${ITX_GITHUB_PAT}"

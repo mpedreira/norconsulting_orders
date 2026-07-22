@@ -1,0 +1,14 @@
+name: sonarqube
+description: SonarQube MCP provides seamless integration with SonarQube Cloud for code quality and security analysis. It enables direct analysis of code snippets and access to SonarQube features within your AI development environment.
+command: docker
+args: ["run",
+        "-i",
+        "--rm",
+        "-e",
+        "SONARQUBE_TOKEN",
+        "-e",
+        "SONARQUBE_ORG",
+        "mcp/sonarqube"]
+env: 
+  SONARQUBE_TOKEN: "${ITX_SONARQUBE_TOKEN}"
+  SONARQUBE_ORG: "inditex-sonarcloud"

@@ -1,0 +1,5 @@
+name: geppetto
+description: MCP server for Geppetto, Inditex's internal technical documentation search engine for Inditex's own tooling and platforms (Heimdal, AdminNow, DevHub, and more).
+url: "https://api.inditex.com/mcpgptx/mcp/geppetto-search"
+headers:
+  Authorization: "Bearer ${ITX_GITHUB_PAT}"

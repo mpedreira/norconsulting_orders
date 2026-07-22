@@ -1,0 +1,5 @@
+name: devhub
+description: MCP server for DevHub, the centralized Inditex portal aggregating information about applications, artifacts, teams, and users across the development ecosystem.
+url: "https://api.inditex.com/devhubws-mcp/mcp"
+headers:
+  Authorization: "Bearer ${ITX_USER_TOKEN}"

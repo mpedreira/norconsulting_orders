@@ -1,0 +1,5 @@
+name: amiga-node-9
+description: MCP server for the Amiga Node 9 platform, providing AI-assisted tools for developing Node.js applications following Inditex standards.
+url: "https://api.inditex.com/mcpgptx/mcp/amiga-node-9"
+headers:
+  Authorization: "Bearer ${ITX_GITHUB_PAT}"

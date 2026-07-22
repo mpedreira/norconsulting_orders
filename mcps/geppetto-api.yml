@@ -1,0 +1,5 @@
+name: geppetto-api
+description: Geppetto API MCP provides internal knowledge about INDITEX APIs provided by the API Portal
+url: "https://api.inditex.com/mcpgptx/mcp/geppetto-apis"
+headers:
+  Authorization: "Bearer ${ITX_GITHUB_PAT}"

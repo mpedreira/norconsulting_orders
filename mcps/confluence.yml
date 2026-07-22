@@ -1,0 +1,5 @@
+name: confluence
+description: Confluence MCP provides different tools for working with Confluence pages and content.
+url: "https://api.inditex.com/mcp-confluence/mcp"
+headers:
+  Authorization: "Bearer ${ITX_CONFLUENCE_TOKEN}"

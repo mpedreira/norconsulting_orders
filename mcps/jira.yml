@@ -1,0 +1,5 @@
+name: jira
+description: Jira MCP provides different tools for working with Jira projects and issues.
+url: "https://api.inditex.com/mcp-jira/mcp"
+headers:
+  Authorization: "Bearer ${ITX_JIRA_TOKEN}"
