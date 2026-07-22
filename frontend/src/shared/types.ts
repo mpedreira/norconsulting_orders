@@ -40,6 +40,8 @@ export interface PedidoLinea {
   codigo_pedido?: string | null
   id_estado: number
   nombre_estado?: string | null
+  fecha_pedido?: string | null
+  fecha_reparto_deseada?: string | null
   id_equipo?: number | null
   codigo_equipo?: string | null
   nombre_equipo?: string | null

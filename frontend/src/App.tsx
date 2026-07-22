@@ -4,6 +4,7 @@ import { CentrosPage } from './modules/centros/CentrosPage'
 import { IncidenciasPage } from './modules/incidencias/IncidenciasPage'
 import { PedidoDetallePage } from './modules/pedidos/PedidoDetallePage'
 import { PedidosPage } from './modules/pedidos/PedidosPage'
+import { VerificacionPreciosPage } from './modules/pedidos/VerificacionPreciosPage'
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
 
       <nav className="main-nav">
         <NavLink to="/pedidos">Pedidos</NavLink>
+        <NavLink to="/pedidos/verificacion-precios">Verificar precios</NavLink>
         <NavLink to="/incidencias">Incidencias</NavLink>
         <NavLink to="/centros">Centros</NavLink>
         <NavLink to="/catalogo">Catalogo</NavLink>
@@ -27,6 +29,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/pedidos" replace />} />
           <Route path="/pedidos" element={<PedidosPage />} />
+          <Route path="/pedidos/verificacion-precios" element={<VerificacionPreciosPage />} />
           <Route path="/pedidos/:id" element={<PedidoDetallePage />} />
           <Route path="/incidencias" element={<IncidenciasPage />} />
           <Route path="/centros" element={<CentrosPage />} />

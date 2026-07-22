@@ -45,6 +45,9 @@ const DETAIL_EXPORT_COLUMNS = [
   'LOG',
   'Dispositivo',
   'Proveedor',
+  'Fecha de solicitud',
+  'Codigo de pedido proveedor',
+  'Fecha de entrega esperada',
   'Stock',
   'Presupuesto',
   'Unidades',
@@ -72,6 +75,9 @@ function toBusinessDetailRow(order: Pedido, linea?: PedidoLinea): RowRecord {
     LOG: '',
     Dispositivo: linea?.nombre_equipo ?? linea?.descripcion_equipo ?? linea?.codigo_equipo ?? '',
     Proveedor: 'norconsulting',
+    'Fecha de solicitud': linea?.fecha_pedido ?? order.fecha ?? '',
+    'Codigo de pedido proveedor': order.codigo,
+    'Fecha de entrega esperada': linea?.fecha_reparto_deseada ?? order.fecha_reparto_deseada ?? '',
     Stock: '',
     Presupuesto: '',
     Unidades: linea?.cantidad ?? '',
@@ -198,7 +204,7 @@ export function PedidosPage() {
     }
   }
 
-  const exportOrdersWithDetail = async () => {
+  const exportOrdersForCompras = async () => {
     setExporting(true)
     setError(null)
 
@@ -224,9 +230,9 @@ export function PedidosPage() {
       }
 
       const csv = toDelimitedText(flattenedRows, [...DETAIL_EXPORT_COLUMNS], ';')
-      downloadCsv('pedidos-con-detalle.csv', csv)
+      downloadCsv('pedidos-para-compras.csv', csv)
     } catch (exportError: unknown) {
-      setError(exportError instanceof Error ? exportError.message : 'No se pudo exportar pedidos con detalle')
+      setError(exportError instanceof Error ? exportError.message : 'No se pudo exportar pedidos para compras')
     } finally {
       setExporting(false)
     }
@@ -303,10 +309,10 @@ export function PedidosPage() {
 
       <div className="actions-row">
         <button type="button" onClick={exportOrders} disabled={exporting}>
-          Exportar pedidos CSV
+          Exportar personalizado
         </button>
-        <button type="button" onClick={exportOrdersWithDetail} disabled={exporting}>
-          Exportar pedidos + detalle CSV
+        <button type="button" onClick={exportOrdersForCompras} disabled={exporting}>
+          Exportar para compras
         </button>
         <button type="button" onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={!canGoPrevious}>
           Anterior
